@@ -122,6 +122,7 @@ export const META = {
   'wyeth-perpetualcare.jpg':{ title: 'Perpetual Care', artist: 'Andrew Wyeth', year: '1961', minH: 48 },
   'vallotton-wind.jpg':     { title: 'The Wind', artist: 'Félix Vallotton', year: '1910', minH: 46 },
   'vallotton-ballon.jpg':   { title: 'The Ball', artist: 'Félix Vallotton', year: '1899', minH: 46 },
+  'vallotton-beach.jpg':    { title: 'On the Beach', artist: 'Félix Vallotton', year: '1899', minH: 46 },
   'henri-volendam.jpg':     { title: 'Volendam Street Scene', artist: 'Robert Henri', year: '1910', minH: 46 },
   'sargent-olive.jpg':      { title: 'Wild Olive, Majorca', artist: 'John Singer Sargent', year: 'c. 1908', minH: 46 },
   'monadnock.jpg':          { title: 'Mount Monadnock', artist: 'Abbott Handerson Thayer', year: 'c. 1914', minH: 46 },
