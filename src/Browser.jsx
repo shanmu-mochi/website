@@ -4,6 +4,7 @@
    Routes are hash-based so a plain static server works:
    #/prose  #/publications  #/luck  #/<cat>/<slug>  #/about  #/paintings */
 import Arrow from './components/Arrow'
+import { ABOUT } from './data/about'
 import React, { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 import gsap from 'gsap'
@@ -1009,13 +1010,8 @@ function Home({ cat, go }) {
 // iteration 51: the site's words, for search engines, AI crawlers and screen readers. The carousel is drawn in 3D, so
 // none of its text is in the HTML; this is the same content it shows (the bio, every piece with its first line and
 // its link), kept out of sight. The prerender bakes it into index.html.
-const ABOUT = [
-  'I write fiction, essays, and the occasional poem.',
-  'I have a master\u2019s from UCSF in healthcare economics and health policy. My thesis looked at access deserts in Medi-Cal. My research lives in clinical medicine and surgery.',
-  'My fiction has been recognized by The New Yorker, the Paul Kalanithi Writing Competition, and the Massachusetts Undergraduate Poetry Festival. My research has appeared in The Journal of Thoracic and Cardiovascular Surgery and Journal of Vascular Surgery.',
-]
 function SrIndex() {
-  const link = (x) => x.href || (x.doi ? `https://doi.org/${x.doi}` : null)
+  const link = (x) => x.cat === 'prose' ? `/writing/${x.slug}` : x.href || (x.doi ? `https://doi.org/${x.doi}` : null)
   const list = (id, heading) => (
     <section>
       <h2>{heading}</h2>
@@ -1029,7 +1025,7 @@ function SrIndex() {
       {list('prose', 'Stories')}
       {list('publications', 'Publications')}
       {list('luck', 'Honours')}
-      <p><a href="/papers/" tabIndex={-1}>Papers</a> · <a href="mailto:shanmur@uclawsf.edu" tabIndex={-1}>shanmur@uclawsf.edu</a></p>
+      <p><a href="/writing/" tabIndex={-1}>Writing</a> · <a href="/papers/" tabIndex={-1}>Papers</a> · <a href="/art" tabIndex={-1}>Art that I love</a> · <a href="/about" tabIndex={-1}>About</a> · <a href="mailto:shanmur@uclawsf.edu" tabIndex={-1}>shanmur@uclawsf.edu</a></p>
     </div>
   )
 }

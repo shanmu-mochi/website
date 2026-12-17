@@ -13,6 +13,7 @@ const prerender = {
   apply: 'build',
   closeBundle() {
     execFileSync('node', [resolve(__dirname, 'scripts/prerender.cjs')], { stdio: 'inherit' })
+    execFileSync('node', [resolve(__dirname, 'scripts/static-pages.mjs')], { stdio: 'inherit' })
   },
 }
 
